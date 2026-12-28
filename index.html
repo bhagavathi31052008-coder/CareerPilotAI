@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Career Copilot — Resume Analyzer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>AI Career <span>Copilot</span></h1>
+  <p>Paste your resume and a job description. Get instant, AI-powered feedback to land your dream job.</p>
+  <div class="badge">POWERED BY GEMINI AI</div>
+</header>
+
+<div class="container">
+
+  <div class="input-grid">
+    <div class="input-card">
+      <h3><span class="icon">📄</span> Your Resume</h3>
+      <textarea id="resume" placeholder="Paste your full resume text here...
+
+Include:
+- Your name and contact
+- Work experience
+- Skills
+- Education
+- Projects"></textarea>
+    </div>
+    <div class="input-card">
+      <h3><span class="icon">💼</span> Job Description</h3>
+      <textarea id="jobDesc" placeholder="Paste the job description here...
+
+Include:
+- Job title
+- Required skills
+- Responsibilities
+- Qualifications"></textarea>
+    </div>
+  </div>
+
+  <button id="analyzeBtn" class="analyze-btn">
+    <span>🚀</span> Analyze Resume
+  </button>
+
+  <div class="tips-box" style="margin-top: 20px;">
+    <strong> Pro Tip:</strong> For best results, paste the <em>full</em> resume text (not just a summary) and the <em>complete</em> job description. The AI will match keywords, skills, and experience.
+  </div>
+
+  <div id="results" class="results"></div>
+
+</div>
+
+<footer>
+  <p>Built by <strong>[Your Name]</strong> · ApnoAI AI/ML Intern · October 2026</p>
+  <p style="margin-top: 6px;">Powered by Google Gemini API · <a href="https://apnoai.com">apnoai.com</a></p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
