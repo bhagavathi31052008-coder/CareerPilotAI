@@ -36,3 +36,11 @@ Thumbs.db
 coverage/
 
 .vercel
+
+# Include the pinned, self-hosted PDF.js distribution
+!vendor/
+!vendor/pdfjs/
+!vendor/pdfjs/3.11.174/
+!vendor/pdfjs/3.11.174/build/
+!vendor/pdfjs/3.11.174/build/pdf.min.js
+!vendor/pdfjs/3.11.174/build/pdf.worker.min.js

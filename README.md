@@ -10,19 +10,32 @@ AI-powered resume analyzer built for the ApnoAI AI Career Copilot assignment.
 - **Deployment**: Vercel free tier.
 - **Source control**: Public GitHub repo; all secrets in `.gitignore`.
 
+## Features
+
+- Resume and job-description analysis with ATS score, strengths, missing keywords, and actionable improvements.
+- **PDF resume upload** — extract text locally in the browser with PDF.js and populate the resume textarea for editing before analysis.
+
 ## Request flow
 
-1. User pastes resume + job description and clicks Analyze.
+1. User pastes their resume or uploads a PDF (text extracted locally) plus a job description, then clicks Analyze.
 2. `app.js` POSTs `{ resume, jobDesc }` to `/api/analyze`.
 3. Vercel function reads `GEMINI_API_KEY` from env, calls Gemini `generateContent`.
 4. Function validates input, parses/validates the JSON response, returns clean JSON.
 5. Frontend renders results safely (no `innerHTML` for AI content).
 
+## PDF upload details
+
+- Uses PDF.js 3.11.174 (self-hosted under `vendor/pdfjs/3.11.174`, pinned version; no runtime CDN dependency).
+- PDF parsing happens entirely client-side; the file is never uploaded to the server.
+- Supports: valid PDFs, text-based PDFs. Handles gracefully: empty file, non-PDF file, files > 5 MB, corrupt/unreadable PDFs, and password-protected PDFs (with a clear message).
+- Scanned/image-only PDFs yield no text layer — the UI warns and suggests pasting manually.
+- Extracted text lands in the `#resume` textarea and can be edited before Analyze.
+
 ## Files
 
 - `index.html` — UI shell (starter design preserved).
 - `style.css` — extracted CSS.
-- `app.js` — frontend logic; calls `/api/analyze`, safe DOM rendering.
+- `app.js` — frontend logic; PDF upload (PDF.js, local extraction) and `/api/analyze` calls, safe DOM rendering.
 - `api/analyze.js` — secure Vercel serverless proxy.
 - `.gitignore` — excludes `node_modules`, `.env*`, logs, builds.
 - `.env.example` — template for `GEMINI_API_KEY` (never commit real values).
@@ -59,5 +72,5 @@ AI-powered resume analyzer built for the ApnoAI AI Career Copilot assignment.
 ## Notes
 
 - `gemini-2.0-flash` (used in the starter) is shut down as of June 1, 2026. The backend uses `gemini-3.5-flash-lite`, a current free-tier replacement.
-- PDF upload and local analysis history are planned for later stages (not implemented yet).
+- PDF upload is implemented (PDF.js, client-side extraction). Local analysis history is still planned for a later stage (not implemented yet).
 

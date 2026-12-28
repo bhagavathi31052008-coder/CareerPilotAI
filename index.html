@@ -27,6 +27,12 @@ Include:
 - Skills
 - Education
 - Projects"></textarea>
+      <div class="pdf-upload">
+        <input type="file" id="resumeFile" class="pdf-upload-input" accept="application/pdf,.pdf" aria-label="Upload a PDF resume">
+        <label class="pdf-upload-btn" for="resumeFile">📎 Upload PDF</label>
+        <span id="pdfStatus" class="pdf-status" role="status" aria-live="polite"></span>
+      </div>
+      <p class="pdf-privacy" style="font-size: 12px; color: var(--muted); margin-top: 6px;">Your PDF is processed in your browser. When you click Analyze, the extracted resume text is sent to our AI service for analysis.</p>
     </div>
     <div class="input-card">
       <h3><span class="icon">💼</span> Job Description</h3>
@@ -48,7 +54,7 @@ Include:
     <strong> Pro Tip:</strong> For best results, paste the <em>full</em> resume text (not just a summary) and the <em>complete</em> job description. The AI will match keywords, skills, and experience.
   </div>
 
-  <div id="results" class="results"></div>
+  <div id="results" class="results" role="region" aria-live="polite" aria-atomic="true" aria-label="Analysis results"></div>
 
 </div>
 
