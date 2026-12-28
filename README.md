@@ -5,7 +5,7 @@ AI-powered resume analyzer built for the ApnoAI AI Career Copilot assignment.
 ## Architecture
 
 - **Frontend**: `index.html`, `style.css`, `app.js` — vanilla HTML/CSS/JS. No API key, no direct Gemini calls.
-- **Backend**: `api/analyze.js` — Vercel serverless function. Reads `GEMINI_API_KEY` from server-side environment variables only, proxies to Google Gemini (`gemini-3.5-flash`), validates and returns structured JSON.
+- **Backend**: `api/analyze.js` — Vercel serverless function. Reads `GEMINI_API_KEY` from server-side environment variables only, proxies to Google Gemini (`gemini-3.5-flash-lite`), validates and returns structured JSON.
 - **AI Provider**: Google Gemini API (free tier).
 - **Deployment**: Vercel free tier.
 - **Source control**: Public GitHub repo; all secrets in `.gitignore`.
@@ -58,5 +58,6 @@ AI-powered resume analyzer built for the ApnoAI AI Career Copilot assignment.
 
 ## Notes
 
-- `gemini-2.0-flash` (used in the starter) is shut down as of June 1, 2026. The backend uses `gemini-3.5-flash`, a current free-tier replacement.
+- `gemini-2.0-flash` (used in the starter) is shut down as of June 1, 2026. The backend uses `gemini-3.5-flash-lite`, a current free-tier replacement.
 - PDF upload and local analysis history are planned for later stages (not implemented yet).
+
